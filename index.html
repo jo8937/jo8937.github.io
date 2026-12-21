@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>jo8937</title>
-<meta name="description" content="Links">
+<title>jo8937 | Data engineer</title>
+<meta name="description" content="Data engineer building an AI-ready data warehouse.">
+<link rel="alternate" hreflang="en" href="https://jo8937.github.io/">
+<link rel="alternate" hreflang="ko" href="https://jo8937.github.io/ko/">
+<link rel="alternate" hreflang="ja" href="https://jo8937.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://jo8937.github.io/">
 <link rel="icon" href="data:,">
 <style>
   :root { color-scheme: light dark; --bg: #fafaf8; --fg: #1d1f21; --sub: #63676c; --line: #dcdcd6; }
@@ -13,29 +17,62 @@
   body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 32px 20px;
          background: var(--bg); color: var(--fg);
          font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { width: 100%; max-width: 360px; }
-  h1 { margin: 0 0 20px; font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); }
-  a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 2px; color: inherit; text-decoration: none; }
-  a span { color: var(--sub); }
-  a:hover b, a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+  main { width: 100%; max-width: 560px; }
+  h1 { margin: 0 0 12px; font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+  p { margin: 0; text-wrap: pretty; }
+  nav { display: flex; gap: 18px; margin: 0 0 28px; font-size: 15px; }
+  nav a { display: inline; padding: 4px 0; color: var(--sub); }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  nav a[aria-current] { color: var(--fg); font-weight: 500; }
+  :lang(ko) { word-break: keep-all; }
+  :lang(ja) { line-break: strict; }
+  .lead { font-size: 20px; line-height: 1.45; }
+  dl { margin: 28px 0 0; display: grid; grid-template-columns: 150px 1fr; gap: 18px 20px; }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: var(--sub); text-wrap: pretty; }
+  @media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 16px; } }
+  ul { list-style: none; display: flex; flex-wrap: wrap; margin: 14px 0 0 -11px; padding: 0; }
+  li a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--sub); }
+  li a:hover { color: var(--fg); }
+  svg { width: 22px; height: 22px; fill: currentColor; }
+  nav a { color: var(--sub); text-decoration: none; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  b { font-weight: 500; }
 </style>
 </head>
 <body>
 <main>
+  <nav aria-label="Language">
+    <a href="/" lang="en" hreflang="en" aria-current="page">English</a>
+    <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+    <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+  </nav>
   <h1>jo8937</h1>
+  <p class="lead">I'm a data engineer who builds the whole path: the pipelines, the warehouse, and the product people use on top of it. Right now I'm building an AI-ready data warehouse.</p>
   <ul>
-    <li><a rel="me noopener" href="https://github.com/jo8937"><b>GitHub</b><span>jo8937</span></a></li>
-    <li><a rel="me noopener" href="https://www.linkedin.com/in/jo8937"><b>LinkedIn</b><span>jo8937</span></a></li>
-    <li><a rel="me noopener" href="https://stackoverflow.com/users/6375098/jo8937"><b>Stack Overflow</b><span>jo8937</span></a></li>
-    <li><a rel="me noopener" href="https://qiita.com/jo8937"><b>Qiita</b><span>jo8937</span></a></li>
-    <li><a rel="me noopener" href="https://medium.com/@jihooncho"><b>Medium</b><span>@jihooncho</span></a></li>
-    <li><a rel="me noopener" href="https://www.facebook.com/jo8937"><b>Facebook</b><span>jo8937</span></a></li>
-    <li><a rel="me noopener" href="https://www.instagram.com/jo8937"><b>Instagram</b><span>jo8937</span></a></li>
+    <li><a rel="me noopener" href="https://github.com/jo8937" aria-label="GitHub" title="GitHub"><svg viewBox="0 -1536 1536 1792" aria-hidden="true"><path transform="scale(1 -1)" d="M768 1408q209 0 385.5 -103t279.5 -279.5t103 -385.5q0 -251 -146.5 -451.5t-378.5 -277.5q-27 -5 -40 7t-13 30q0 3 0.5 76.5t0.5 134.5q0 97 -52 142q57 6 102.5 18t94 39t81 66.5t53 105t20.5 150.5q0 119 -79 206q37 91 -8 204q-28 9 -81 -11t-92 -44l-38 -24 q-93 26 -192 26t-192 -26q-16 11 -42.5 27t-83.5 38.5t-85 13.5q-45 -113 -8 -204q-79 -87 -79 -206q0 -85 20.5 -150t52.5 -105t80.5 -67t94 -39t102.5 -18q-39 -36 -49 -103q-21 -10 -45 -15t-57 -5t-65.5 21.5t-55.5 62.5q-19 32 -48.5 52t-49.5 24l-20 3q-21 0 -29 -4.5 t-5 -11.5t9 -14t13 -12l7 -5q22 -10 43.5 -38t31.5 -51l10 -23q13 -38 44 -61.5t67 -30t69.5 -7t55.5 3.5l23 4q0 -38 0.5 -88.5t0.5 -54.5q0 -18 -13 -30t-40 -7q-232 77 -378.5 277.5t-146.5 451.5q0 209 103 385.5t279.5 279.5t385.5 103zM291 305q3 7 -7 12 q-10 3 -13 -2q-3 -7 7 -12q9 -6 13 2zM322 271q7 5 -2 16q-10 9 -16 3q-7 -5 2 -16q10 -10 16 -3zM352 226q9 7 0 19q-8 13 -17 6q-9 -5 0 -18t17 -7zM394 184q8 8 -4 19q-12 12 -20 3q-9 -8 4 -19q12 -12 20 -3zM451 159q3 11 -13 16q-15 4 -19 -7t13 -15q15 -6 19 6z M514 154q0 13 -17 11q-16 0 -16 -11q0 -13 17 -11q16 0 16 11zM572 164q-2 11 -18 9q-16 -3 -14 -15t18 -8t14 14z"/></svg></a></li>
+    <li><a rel="me noopener" href="https://www.linkedin.com/in/jo8937" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 -1536 1536 1792" aria-hidden="true"><path transform="scale(1 -1)" d="M349 911v-991h-330v991h330zM370 1217q1 -73 -50.5 -122t-135.5 -49h-2q-82 0 -132 49t-50 122q0 74 51.5 122.5t134.5 48.5t133 -48.5t51 -122.5zM1536 488v-568h-329v530q0 105 -40.5 164.5t-126.5 59.5q-63 0 -105.5 -34.5t-63.5 -85.5q-11 -30 -11 -81v-553h-329 q2 399 2 647t-1 296l-1 48h329v-144h-2q20 32 41 56t56.5 52t87 43.5t114.5 15.5q171 0 275 -113.5t104 -332.5z"/></svg></a></li>
+    <li><a rel="me noopener" href="https://stackoverflow.com/users/6375098/jo8937" aria-label="Stack Overflow" title="Stack Overflow"><svg viewBox="0 -1536 1536 1792" aria-hidden="true"><path transform="scale(1 -1)" d="M1289 -96h-1118v480h-160v-640h1438v640h-160v-480zM347 428l33 157l783 -165l-33 -156zM450 802l67 146l725 -339l-67 -145zM651 1158l102 123l614 -513l-102 -123zM1048 1536l477 -641l-128 -96l-477 641zM330 65v159h800v-159h-800z"/></svg></a></li>
+    <li><a rel="me noopener" href="https://qiita.com/jo8937" aria-label="Qiita" title="Qiita"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm6 3.8a5.2 5.2 0 1 0 2.9 9.5l3 3 1.5-1.5-3-3A5.2 5.2 0 0 0 11 5.800zm0 2.100a3.100 3.100 0 1 1 0 6.200 3.100 3.100 0 0 1 0-6.200z"/></svg></a></li>
+    <li><a rel="me noopener" href="https://medium.com/@jihooncho" aria-label="Medium" title="Medium"><svg viewBox="0 -1536 1792 1792" aria-hidden="true"><path transform="scale(1 -1)" d="M597 1115v-1173q0 -25 -12.5 -42.5t-36.5 -17.5q-17 0 -33 8l-465 233q-21 10 -35.5 33.5t-14.5 46.5v1140q0 20 10 34t29 14q14 0 44 -15l511 -256q3 -3 3 -5zM661 1014l534 -866l-534 266v600zM1792 996v-1054q0 -25 -14 -40.5t-38 -15.5t-47 13l-441 220zM1789 1116 q0 -3 -256.5 -419.5t-300.5 -487.5l-390 634l324 527q17 28 52 28q14 0 26 -6l541 -270q4 -2 4 -6z"/></svg></a></li>
+    <li><a rel="me noopener" href="https://www.facebook.com/jo8937" aria-label="Facebook" title="Facebook"><svg viewBox="0 -1536 1024 1792" aria-hidden="true"><path transform="scale(1 -1)" d="M959 1524v-264h-157q-86 0 -116 -36t-30 -108v-189h293l-39 -296h-254v-759h-306v759h-255v296h255v218q0 186 104 288.5t277 102.5q147 0 228 -12z"/></svg></a></li>
+    <li><a rel="me noopener" href="https://www.instagram.com/jo8937" aria-label="Instagram" title="Instagram"><svg viewBox="0 -1536 1536 1792" aria-hidden="true"><path transform="scale(1 -1)" d="M1024 640q0 106 -75 181t-181 75t-181 -75t-75 -181t75 -181t181 -75t181 75t75 181zM1162 640q0 -164 -115 -279t-279 -115t-279 115t-115 279t115 279t279 115t279 -115t115 -279zM1270 1050q0 -38 -27 -65t-65 -27t-65 27t-27 65t27 65t65 27t65 -27t27 -65zM768 1270 q-7 0 -76.5 0.5t-105.5 0t-96.5 -3t-103 -10t-71.5 -18.5q-50 -20 -88 -58t-58 -88q-11 -29 -18.5 -71.5t-10 -103t-3 -96.5t0 -105.5t0.5 -76.5t-0.5 -76.5t0 -105.5t3 -96.5t10 -103t18.5 -71.5q20 -50 58 -88t88 -58q29 -11 71.5 -18.5t103 -10t96.5 -3t105.5 0t76.5 0.5 t76.5 -0.5t105.5 0t96.5 3t103 10t71.5 18.5q50 20 88 58t58 88q11 29 18.5 71.5t10 103t3 96.5t0 105.5t-0.5 76.5t0.5 76.5t0 105.5t-3 96.5t-10 103t-18.5 71.5q-20 50 -58 88t-88 58q-29 11 -71.5 18.5t-103 10t-96.5 3t-105.5 0t-76.5 -0.5zM1536 640q0 -229 -5 -317 q-10 -208 -124 -322t-322 -124q-88 -5 -317 -5t-317 5q-208 10 -322 124t-124 322q-5 88 -5 317t5 317q10 208 124 322t322 124q88 5 317 5t317 -5q208 -10 322 -124t124 -322q5 -88 5 -317z"/></svg></a></li>
   </ul>
+  <dl>
+    <dt>On-prem platform</dt>
+    <dd>Build and run a data warehouse on a petabyte-scale Cloudera Hadoop cluster of 100+ nodes, taking in 10+ TB of new logs and reading 100+ TB every day.</dd>
+    <dt>Cloud platform</dt>
+    <dd>Led a mobile game company's move from SQL Server to a new BigQuery warehouse: 500 GB of logs a day, 1.5 PB in total.</dd>
+    <dt>Analytics product</dt>
+    <dd>Led development of the web console on that BigQuery warehouse, which gives game teams their metrics and campaign targeting.</dd>
+    <dt>Team lead</dt>
+    <dd>Ran a team of nine data engineers and cut cloud costs by 30%.</dd>
+    <dt>Game servers</dt>
+    <dd>Developed and ran the backend of a mobile card game on my own: 200,000 monthly players at launch, no major outage.</dd>
+    <dt>Indie games</dt>
+    <dd>Make indie games on the side, covering code, art, story, and music.</dd>
+    <dt>Tools</dt>
+    <dd>Python, Java, SQL, Go, Hadoop, Kafka, BigQuery, Apache Beam</dd>
+  </dl>
 </main>
 <script>
   // Remove the previous site's offline worker and its cached pages.

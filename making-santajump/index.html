@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making SantaJump</title>
+<meta name="description" content="A browser game I made as a hobby in December 2018, to learn by doing. I made the code, art, and sound myself, and these are my notes on how.">
+<link rel="alternate" hreflang="en" href="https://jo8937.github.io/making-santajump/">
+<link rel="alternate" hreflang="ko" href="https://jo8937.github.io/ko/making-santajump/">
+<link rel="alternate" hreflang="ja" href="https://jo8937.github.io/ja/making-santajump/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf8; --fg: #1d1f21; --sub: #63676c; --line: #dcdcd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17191b; --fg: #ececea; --sub: #9aa0a6; --line: #33373b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 20px 72px; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 28px; font-size: 15px; }
+  nav a { padding: 4px 0; color: var(--sub); text-decoration: none; }
+  nav a:first-child { margin-right: auto; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  nav a[aria-current] { color: var(--fg); font-weight: 500; }
+  h1 { margin: 0 0 12px; font-size: 30px; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
+  h2 { margin: 48px 0 10px; font-size: 20px; font-weight: 650; }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  .lead { font-size: 20px; line-height: 1.5; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .links a { padding: 6px 0; color: inherit; text-underline-offset: 4px; }
+  ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  img { display: block; width: 100%; height: auto; margin: 18px 0; border-radius: 6px; background: #fff; }
+  img.small { width: auto; max-width: min(100%, 320px); }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  :lang(ko) { word-break: keep-all; }
+  :lang(ja) { line-break: strict; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="/">Jihoon Cho</a>
+    <a href="/making-santajump/" lang="en" hreflang="en" aria-current="page">English</a>
+    <a href="/ko/making-santajump/" lang="ko" hreflang="ko">한국어</a>
+    <a href="/ja/making-santajump/" lang="ja" hreflang="ja">日本語</a>
+  </nav>
+  <h1>Making SantaJump</h1>
+  <p class="lead">A browser game I made as a hobby in December 2018, to learn by doing. I made the code, art, and sound myself, and these are my notes on how.</p>
+  <p class="links"><a href="/santajump/">Play the game</a><a href="https://github.com/jo8937/santajump">Source code</a></p>
+  <h2>The game</h2>
+  <p>Press space or click to jump, and hold longer to jump farther. Climb the platforms and find the sack of presents at the top to reach the ending.</p>
+  <p>The version online now adds an endless mode I built later. The original game is still there as classic mode.</p>
+  <img src="/making-santajump/img/screen.jpg" width="400" height="668" alt="Game screen with a small Santa and snowy platforms" loading="lazy" class="small">
+  <h2>Code</h2>
+  <p>I used Phaser 3, a framework for HTML5 games, with TypeScript. Each stage is a two-dimensional array, and each number places a platform, ice, or the sack of presents.</p>
+  <img src="/making-santajump/img/stage-code.jpg" width="1220" height="812" alt="TypeScript code that lays out a stage from an array of numbers" loading="lazy">
+  <h2>Art</h2>
+  <p>I drew everything by hand with a pen tablet and Clip Studio Paint, in this order: sketch, line art, base colors, shading, effects. I then packed the images into a single sheet with a free tool such as Texture Packer.</p>
+  <img src="/making-santajump/img/sprite.jpg" width="1282" height="697" alt="Santa sprite from sketch to finished walking frames" loading="lazy">
+  <img src="/making-santajump/img/parts.jpg" width="323" height="439" alt="Hat, sack, mute button, icicles, and snow platform" loading="lazy" class="small">
+  <img src="/making-santajump/img/illustration.jpg" width="1181" height="755" alt="Santa illustration in seven steps from sketch to finished picture" loading="lazy">
+  <h2>Jump sound</h2>
+  <p>The boing on each jump is a bar of bass with the pitch bent from low to high, then a stereo output filter and a few effects to roughen it up.</p>
+  <img src="/making-santajump/img/jump-sound.jpg" width="638" height="738" alt="Logic Pro X with a rising pitch bend on a bass note" loading="lazy" class="small">
+  <h2>Music</h2>
+  <p>I arranged the background music in Logic Pro X with a small MIDI keyboard.</p>
+  <ol>
+    <li>Pick a mood and borrow the chords of a song that has it (Jingle Bells).</li>
+    <li>Set the smart drummer somewhere between quiet and loud, simple and complex.</li>
+    <li>Play in the bass, and quantize the notes that are slightly off.</li>
+    <li>Play the Jingle Bells melody, then change it to taste.</li>
+    <li>Add tambourine and other small sounds.</li>
+    <li>Mix the level of each instrument.</li>
+    <li>Master with filters and export.</li>
+  </ol>
+  <img src="/making-santajump/img/music.jpg" width="707" height="385" alt="Logic Pro X project with drums, bass, piano, and tambourine tracks" loading="lazy">
+  <h2>Ranking server</h2>
+  <p>The ranking server was a small one written in Go.</p>
+  <img src="/making-santajump/img/ranking.jpg" width="590" height="286" alt="Go handler that saves a ranking entry" loading="lazy">
+  <h2>What I learned</h2>
+  <p>I had wondered how one person makes a whole game, and going through every step answered that. I also picked up TypeScript, and the confidence to try things I had never done.</p>
+  <p>After I put it online, someone played it and left a review. Getting feedback on something I made felt better than I expected.</p>
+</main>
+</body>
+</html>

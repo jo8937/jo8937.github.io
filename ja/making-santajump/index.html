@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SantaJump 制作記</title>
+<meta name="description" content="2018年12月、休みながら勉強も兼ねて、趣味で作ったブラウザゲームです。コード、絵、音を自分で作ってみた過程をまとめました。">
+<link rel="alternate" hreflang="en" href="https://jo8937.github.io/making-santajump/">
+<link rel="alternate" hreflang="ko" href="https://jo8937.github.io/ko/making-santajump/">
+<link rel="alternate" hreflang="ja" href="https://jo8937.github.io/ja/making-santajump/">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf8; --fg: #1d1f21; --sub: #63676c; --line: #dcdcd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17191b; --fg: #ececea; --sub: #9aa0a6; --line: #33373b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 20px 72px; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 28px; font-size: 15px; }
+  nav a { padding: 4px 0; color: var(--sub); text-decoration: none; }
+  nav a:first-child { margin-right: auto; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  nav a[aria-current] { color: var(--fg); font-weight: 500; }
+  h1 { margin: 0 0 12px; font-size: 30px; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
+  h2 { margin: 48px 0 10px; font-size: 20px; font-weight: 650; }
+  p { margin: 0 0 14px; text-wrap: pretty; }
+  .lead { font-size: 20px; line-height: 1.5; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .links a { padding: 6px 0; color: inherit; text-underline-offset: 4px; }
+  ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  img { display: block; width: 100%; height: auto; margin: 18px 0; border-radius: 6px; background: #fff; }
+  img.small { width: auto; max-width: min(100%, 320px); }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  :lang(ko) { word-break: keep-all; }
+  :lang(ja) { line-break: strict; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="/ja/">ジョ・ジフン</a>
+    <a href="/making-santajump/" lang="en" hreflang="en">English</a>
+    <a href="/ko/making-santajump/" lang="ko" hreflang="ko">한국어</a>
+    <a href="/ja/making-santajump/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+  </nav>
+  <h1>SantaJump 制作記</h1>
+  <p class="lead">2018年12月、休みながら勉強も兼ねて、趣味で作ったブラウザゲームです。コード、絵、音を自分で作ってみた過程をまとめました。</p>
+  <p class="links"><a href="/santajump/">ゲームで遊ぶ</a><a href="https://github.com/jo8937/santajump">ソースコード</a></p>
+  <h2>ゲーム内容</h2>
+  <p>スペースキーかクリックでジャンプし、長く押すほど大きく跳びます。足場を登り、一番上にあるプレゼント袋を見つけるとエンディングです。</p>
+  <p>現在公開しているのは、後から無限モードを加えたバージョンです。当時のゲームはクラシックモードとして残っています。</p>
+  <img src="/making-santajump/img/screen.jpg" width="400" height="668" alt="雪の足場と小さなサンタがいるゲーム画面" loading="lazy" class="small">
+  <h2>コード</h2>
+  <p>HTML5ゲームのフレームワークPhaser 3とTypeScriptで開発しました。ステージは二次元配列で、数字に応じて足場、氷、プレゼント袋を配置します。</p>
+  <img src="/making-santajump/img/stage-code.jpg" width="1220" height="812" alt="数字の配列からステージを配置するTypeScriptコード" loading="lazy">
+  <h2>グラフィック</h2>
+  <p>ペンタブレットとClip Studio Paintで、すべて手描きしました。ラフ、線画、下塗り、陰影、エフェクトの順です。完成した絵は、Texture Packerなどの無料ツールで1枚にまとめました。</p>
+  <img src="/making-santajump/img/sprite.jpg" width="1282" height="697" alt="ラフから歩行モーションまでのサンタの制作過程" loading="lazy">
+  <img src="/making-santajump/img/parts.jpg" width="323" height="439" alt="帽子、プレゼント袋、ミュートボタン、つらら、雪の足場" loading="lazy" class="small">
+  <img src="/making-santajump/img/illustration.jpg" width="1181" height="755" alt="ラフから完成まで7段階のサンタのイラスト" loading="lazy">
+  <h2>ジャンプの効果音</h2>
+  <p>ジャンプの「ぽよーん」という音も自分で作りました。ベースを1小節入力し、音程を低い音から高い音へ上げ、ステレオアウトのフィルターと音をつぶすエフェクトをかけています。</p>
+  <img src="/making-santajump/img/jump-sound.jpg" width="638" height="738" alt="ベース音のピッチを上げているLogic Pro Xの画面" loading="lazy" class="small">
+  <h2>BGM</h2>
+  <p>BGMはLogic Pro Xとミニ鍵盤で編曲しました。</p>
+  <ol>
+    <li>コンセプト：作りたい雰囲気の曲からコードを借りる（ジングルベル）。</li>
+    <li>スマートドラム：静かさと激しさ、単純さと複雑さの間の一点を選ぶ。</li>
+    <li>ベース：鍵盤で入力し、少しずれた音はクオンタイズでそろえる。</li>
+    <li>メロディー：ジングルベルを入力し、好みに合わせて変える。</li>
+    <li>隠し味：タンバリンや効果音を加える。</li>
+    <li>ミキシング：楽器ごとの音量を調整する。</li>
+    <li>マスタリング：フィルターをかけて書き出す。</li>
+  </ol>
+  <img src="/making-santajump/img/music.jpg" width="707" height="385" alt="ドラム、ベース、ピアノ、タンバリンのトラックが並ぶLogic Pro Xの画面" loading="lazy">
+  <h2>ランキングサーバー</h2>
+  <p>ランキングサーバーはGoで小さく作りました。</p>
+  <img src="/making-santajump/img/ranking.jpg" width="590" height="286" alt="ランキングを保存するGoのコード" loading="lazy">
+  <h2>学んだこと</h2>
+  <p>ゲームを最初から最後まで作るのはどうすれば可能なのか気になっていましたが、実際にやってみて全工程を体験できました。TypeScriptを覚え、未経験のことにも挑戦できるという自信もつきました。</p>
+  <p>公開すると、誰かが遊んでレビューを書いてくれました。作ったものに反応をもらえるのがどれほど嬉しいか、改めて実感しました。</p>
+</main>
+</body>
+</html>
